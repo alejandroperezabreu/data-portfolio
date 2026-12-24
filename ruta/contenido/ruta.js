@@ -135,4 +135,4 @@ export const RUTINA = [
 ];
 
 /** Semanas con contenido detallado (cuaderno día a día). Añade aquí el número al crear semana-NN.js. */
-export const SEMANAS_DETALLADAS = [1, 2, 3, 4, 5];
+export const SEMANAS_DETALLADAS = [1, 2, 3, 4, 5, 6];
