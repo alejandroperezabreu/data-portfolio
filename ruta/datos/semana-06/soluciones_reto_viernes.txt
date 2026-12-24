@@ -1,0 +1,45 @@
+Soluciones del reto del viernes (semana 6). No las mires hasta terminar.
+Si tu consulta es distinta pero da el mismo resultado, también vale.
+
+1. Segundo gasto más caro en Supermercado: 79.45 € (Mercadona, 13 de noviembre)
+   WITH r AS (SELECT fecha, comercio, gasto, ROW_NUMBER() OVER (ORDER BY gasto DESC) AS rn
+              FROM movimientos WHERE categoria = 'Supermercado')
+   SELECT * FROM r WHERE rn = 2;
+
+2. Puesto de Renfe por número de gastos: 5 con RANK (Bar Pepe y Glovo empatan en el 3) y 4 con DENSE_RANK
+   WITH r AS (SELECT comercio, COUNT(*) AS n, RANK() OVER (ORDER BY COUNT(*) DESC) AS rk,
+                     DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS drk
+              FROM movimientos WHERE tipo = 'Gasto' GROUP BY comercio)
+   SELECT * FROM r WHERE comercio = 'Renfe';
+
+3. Mes en que el gasto acumulado pasa de 10.000 €: mayo (2026-05), con 10679.73 €
+   WITH g AS (SELECT mes, SUM(gasto) AS gasto FROM movimientos GROUP BY mes),
+        a AS (SELECT mes, SUM(gasto) OVER (ORDER BY mes) AS acumulado FROM g)
+   SELECT mes, acumulado FROM a WHERE acumulado > 10000 ORDER BY mes LIMIT 1;
+
+4. Mayor bajada respecto al mes anterior: agosto (2026-08), -414.99 € (-17.7 %)
+   WITH g AS (SELECT mes, SUM(gasto) AS gasto FROM movimientos GROUP BY mes)
+   SELECT mes, gasto - LAG(gasto) OVER (ORDER BY mes) AS variacion FROM g
+   ORDER BY variacion ASC NULLS LAST LIMIT 1;
+
+5. Peso de Restaurantes en el gasto total: 9.1 %
+   WITH c AS (SELECT categoria, SUM(gasto) AS g, ROUND(SUM(gasto) / SUM(SUM(gasto)) OVER () * 100, 1) AS pct
+              FROM movimientos WHERE tipo = 'Gasto' GROUP BY categoria)
+   SELECT * FROM c WHERE categoria = 'Restaurantes';
+
+6. Media móvil de 3 meses en julio: 2291.16 € (media de mayo, junio y julio)
+   WITH g AS (SELECT mes, SUM(gasto) AS gasto FROM movimientos GROUP BY mes),
+        m AS (SELECT mes, ROUND(AVG(gasto) OVER (ORDER BY mes ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS media_3m FROM g)
+   SELECT * FROM m WHERE mes = '2026-07';
+   Ojo: si pones WHERE mes = '2026-07' dentro de la CTE g, la ventana solo ve julio y da 2350.98.
+
+7. Neobanco, cohorte de febrero activa 2 meses después: 57.8 % (26 de 45)
+   La tabla de cohortes del jueves, y fuera: WHERE cohorte = '2026-02-01' AND mes_n = 2
+
+8. Proyecto 2, regla actual: marca 16 operaciones y caza el 0.19 % de los 8213 fraudes (16 / 8213)
+   SELECT COUNT(*) FILTER (WHERE marcada_fraude) AS marcadas,
+          ROUND(COUNT(*) FILTER (WHERE es_fraude AND marcada_fraude) * 100.0
+                / NULLIF(COUNT(*) FILTER (WHERE es_fraude), 0), 2) AS tasa_deteccion_pct
+   FROM p2.transacciones;
+
+Objetivo: 6 de 8. Si fallas la 6, repasa el «Cuidado con el WHERE» del martes.

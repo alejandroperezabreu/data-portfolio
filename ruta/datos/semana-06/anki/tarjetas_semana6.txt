@@ -1,0 +1,65 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+#guid column:5
+¿Qué hace una función ventana que no hace GROUP BY?	Calcula sobre un grupo de filas pero deja todas las filas, cada una con el cálculo de su grupo.	Datos	ruta s06 s06-lun	ruta-s06-lun-d1
+ROW_NUMBER, RANK y DENSE_RANK con un empate en el 2.º puesto	ROW_NUMBER: 1, 2, 3, 4. RANK: 1, 2, 2, 4. DENSE_RANK: 1, 2, 2, 3.	Datos	ruta s06 s06-lun	ruta-s06-lun-d2
+¿Para qué sirve PARTITION BY?	Para decir los grupos de la ventana: la numeración o el cálculo vuelve a empezar en cada uno.	Datos	ruta s06 s06-lun	ruta-s06-lun-d3
+El top 3 de cada categoría en SQL	<code>WITH r AS (SELECT …, ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY gasto DESC) AS puesto FROM …) SELECT * FROM r WHERE puesto &lt;= 3;</code>	Datos	ruta s06 s06-lun	ruta-s06-lun-d4
+«column "puesto" does not exist» al filtrar una ventana	El WHERE va antes que la ventana: calcúlala en una CTE y filtra fuera.	Datos	ruta s06 s06-lun	ruta-s06-lun-d5
+We <b>ranked</b> merchants by number of purchases.	Hemos ordenado los comercios por número de compras.	English	ruta s06 s06-lun	ruta-s06-lun-e1
+Two merchants are <b>tied</b> in third place.	Dos comercios empatan en el tercer puesto.	English	ruta s06 s06-lun	ruta-s06-lun-e2
+I need the <b>top three</b> expenses in each category.	Necesito los tres gastos más caros de cada categoría.	English	ruta s06 s06-lun	ruta-s06-lun-e3
+A window function keeps every <b>row</b>.	Una función ventana mantiene todas las filas.	English	ruta s06 s06-lun	ruta-s06-lun-e4
+This is a <b>common interview question</b>.	Es una pregunta típica de entrevista.	English	ruta s06 s06-lun	ruta-s06-lun-e5
+Total acumulado en SQL	<code>SUM(gasto) OVER (ORDER BY mes)</code>	Datos	ruta s06 s06-mar	ruta-s06-mar-d1
+% de cada fila sobre el total	<code>gasto / SUM(gasto) OVER () * 100</code>: con OVER () vacío, la ventana es todo.	Datos	ruta s06 s06-mar	ruta-s06-mar-d2
+¿Qué hace LAG?	Trae el valor de la fila anterior: <code>gasto - LAG(gasto) OVER (ORDER BY mes)</code> es la variación mensual.	Datos	ruta s06 s06-mar	ruta-s06-mar-d3
+Media móvil de 3 meses	<code>AVG(gasto) OVER (ORDER BY mes ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)</code>	Datos	ruta s06 s06-mar	ruta-s06-mar-d4
+¿Por qué un WHERE de meses puede romper un acumulado?	Porque la ventana solo ve las filas que pasan el WHERE: el acumulado empezaría en el primer mes que dejas.	Datos	ruta s06 s06-mar	ruta-s06-mar-d5
+<b>Year-to-date</b> spending reached 22,884 euros.	El gasto en lo que va de año llegó a 22.884 euros.	English	ruta s06 s06-mar	ruta-s06-mar-e1
+Housing <b>accounts for</b> 41% of total spending.	La vivienda supone el 41 % del gasto total.	English	ruta s06 s06-mar	ruta-s06-mar-e2
+Spending <b>dropped</b> 17.7% <b>month over month</b> in August.	El gasto bajó un 17,7 % respecto al mes anterior en agosto.	English	ruta s06 s06-mar	ruta-s06-mar-e3
+The <b>moving average</b> smooths out the peaks.	La media móvil suaviza los picos.	English	ruta s06 s06-mar	ruta-s06-mar-e4
+Our <b>running balance</b> ended the year at almost 2,000 euros.	Nuestro saldo acumulado terminó el año en casi 2.000 euros.	English	ruta s06 s06-mar	ruta-s06-mar-e5
+Llenar una tabla con el resultado de una consulta	<code>INSERT INTO p2.tipos_operacion (tipo) SELECT DISTINCT type FROM p2.paysim_raw;</code>	Datos	ruta s06 s06-mie	ruta-s06-mie-d1
+¿En qué orden se cargan tablas con claves ajenas?	Primero los catálogos (cuentas, tipos) y después la tabla que los apunta (transacciones).	Datos	ruta s06 s06-mie	ruta-s06-mie-d2
+UNION frente a UNION ALL	UNION quita los duplicados; UNION ALL los deja (y es más rápido).	Datos	ruta s06 s06-mie	ruta-s06-mie-d3
+La hora del día en PaySim	<code>(step - 1) % 24</code>, de 0 a 23. <code>%</code> es el resto de la división.	Datos	ruta s06 s06-mie	ruta-s06-mie-d4
+PaySim: ¿qué tal funciona la regla is_flagged_fraud?	Marca 16 operaciones, todas fraude (precisión 100 %), pero solo caza el 0,19 % de los 8.213 fraudes.	Datos	ruta s06 s06-mie	ruta-s06-mie-d5
+I <b>populated</b> the data model from the raw table.	He llenado el modelo de datos desde la tabla en bruto.	English	ruta s06 s06-mie	ruta-s06-mie-e1
+Fraud is <b>evenly spread</b> across hours, but normal activity drops at night.	El fraude está repartido por igual entre las horas, pero la actividad normal cae de noche.	English	ruta s06 s06-mie	ruta-s06-mie-e2
+Most fraudulent transfers <b>drain</b> the account.	La mayoría de las transferencias fraudulentas vacían la cuenta.	English	ruta s06 s06-mie	ruta-s06-mie-e3
+The current rule <b>catches</b> only 0.19% of fraud.	La regla actual solo caza el 0,19 % del fraude.	English	ruta s06 s06-mie	ruta-s06-mie-e4
+We need a better <b>detection rule</b>.	Necesitamos una regla de detección mejor.	English	ruta s06 s06-mie	ruta-s06-mie-e5
+¿Qué es una cohorte?	Un grupo de clientes que empezó a la vez (normalmente el mismo mes) y se sigue junto en el tiempo.	Datos	ruta s06 s06-jue	ruta-s06-jue-d1
+¿Qué muestra una tabla de cohortes?	Una fila por cohorte y una columna por mes desde el alta, con el % de la cohorte que sigue activo.	Datos	ruta s06 s06-jue	ruta-s06-jue-d2
+¿Por qué DISTINCT en la CTE de actividad?	Para contar clientes activos, no pagos: un cliente con 5 pagos en un mes es 1 activo.	Datos	ruta s06 s06-jue	ruta-s06-jue-d3
+¿Para qué FIRST_VALUE en la tabla de cohortes?	Para traer a cada fila el tamaño inicial de su cohorte (mes 0) y sacar el %.	Datos	ruta s06 s06-jue	ruta-s06-jue-d4
+Neobanco: retención al mes 1 por canal	Referido 81,0 %, App 72,1 % y Web 67,1 %.	Datos	ruta s06 s06-jue	ruta-s06-jue-d5
+The January <b>cohort</b> kept 62.5% of its customers after one month.	La cohorte de enero mantuvo el 62,5 % de sus clientes al mes.	English	ruta s06 s06-jue	ruta-s06-jue-e1
+<b>Retention</b> drops fastest in the first month.	La retención cae más rápido el primer mes.	English	ruta s06 s06-jue	ruta-s06-jue-e2
+<b>Churn</b> is the share of customers who leave.	El churn es la proporción de clientes que se van.	English	ruta s06 s06-jue	ruta-s06-jue-e3
+<b>Referred</b> customers are the most loyal.	Los clientes que llegan referidos son los más fieles.	English	ruta s06 s06-jue	ruta-s06-jue-e4
+Total active users can grow while each cohort <b>shrinks</b>.	Los usuarios activos totales pueden crecer mientras cada cohorte se reduce.	English	ruta s06 s06-jue	ruta-s06-jue-e5
+¿Una fila por grupo o todas las filas con algo añadido?	Una por grupo: GROUP BY. Todas con algo añadido (puesto, acumulado, anterior): ventana.	Datos	ruta s06 s06-vie	ruta-s06-vie-d1
+«El último movimiento de cada comercio»	<code>ROW_NUMBER() OVER (PARTITION BY comercio ORDER BY fecha DESC)</code> en una CTE y <code>WHERE rn = 1</code> fuera.	Datos	ruta s06 s06-vie	ruta-s06-vie-d2
+«En lo que va de año»	<code>SUM(x) OVER (ORDER BY mes)</code>	Datos	ruta s06 s06-vie	ruta-s06-vie-d3
+«Contra el mes anterior»	<code>LAG(x) OVER (ORDER BY mes)</code>	Datos	ruta s06 s06-vie	ruta-s06-vie-d4
+«Qué % del total»	<code>x / SUM(x) OVER () * 100</code>	Datos	ruta s06 s06-vie	ruta-s06-vie-d5
+I solved six <b>out of</b> eight questions.	He resuelto seis de ocho preguntas.	English	ruta s06 s06-vie	ruta-s06-vie-e1
+I <b>timed</b> myself: 25 minutes.	Me he cronometrado: 25 minutos.	English	ruta s06 s06-vie	ruta-s06-vie-e2
+Which month had the <b>largest drop</b>?	¿Qué mes tuvo la mayor bajada?	English	ruta s06 s06-vie	ruta-s06-vie-e3
+I <b>double-checked</b> the result against a known total.	He comprobado el resultado con un total conocido.	English	ruta s06 s06-vie	ruta-s06-vie-e4
+Window functions are now <b>second nature</b>.	Las funciones ventana ya me salen solas.	English	ruta s06 s06-vie	ruta-s06-vie-e5
+freeCodeCamp Relational Databases: ¿qué hay que hacer?	Talleres guiados, 5 proyectos de certificación y un examen de 50 preguntas (un intento por semana).	Datos	ruta s06 s06-sab	ruta-s06-sab-d1
+¿Dónde se hacen los talleres de freeCodeCamp Relational Databases?	En una máquina Linux: GitHub Codespaces, tu PC u Ona. No en el editor del navegador de freeCodeCamp.	Datos	ruta s06 s06-sab	ruta-s06-sab-d2
+¿Por qué parar el codespace al terminar?	Porque las horas gratis de GitHub Codespaces se gastan mientras está encendido.	Datos	ruta s06 s06-sab	ruta-s06-sab-d3
+Bash	El intérprete de comandos de Linux: la terminal donde escribes <code>ls</code>, <code>cd</code> o <code>psql</code>.	Datos	ruta s06 s06-sab	ruta-s06-sab-d4
+psql	El cliente de PostgreSQL en la terminal (lo que hace DBeaver, pero en texto).	Datos	ruta s06 s06-sab	ruta-s06-sab-d5
+I set up a <b>cloud development environment</b>.	He preparado un entorno de desarrollo en la nube.	English	ruta s06 s06-sab	ruta-s06-sab-e1
+The <b>terminal</b> is where you type commands.	La terminal es donde escribes comandos.	English	ruta s06 s06-sab	ruta-s06-sab-e2
+Each step turns green when you <b>get it right</b>.	Cada paso se pone en verde cuando lo haces bien.	English	ruta s06 s06-sab	ruta-s06-sab-e3
+I <b>stopped</b> the codespace to save free hours.	He parado el codespace para ahorrar horas gratis.	English	ruta s06 s06-sab	ruta-s06-sab-e4
+The certification is <b>free of charge</b>.	La certificación es gratuita.	English	ruta s06 s06-sab	ruta-s06-sab-e5
